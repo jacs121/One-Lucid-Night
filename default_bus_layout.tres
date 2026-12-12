@@ -1,0 +1,27 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://b533k0t8h7yi"]
+
+[sub_resource type="AudioEffectDelay" id="AudioEffectDelay_j3pel"]
+resource_name = "Delay"
+tap1_delay_ms = 125.0
+tap1_level_db = -12.0
+tap2_delay_ms = 250.0
+tap2_level_db = -25.0
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
+resource_name = "Reverb"
+room_size = 0.0
+damping = 0.0
+spread = 0.0
+wet = 0.15
+
+[resource]
+bus/1/name = &"arena"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -4.002995
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectDelay_j3pel")
+bus/1/effect/0/enabled = true
+bus/1/effect/1/effect = SubResource("AudioEffectReverb_j3pel")
+bus/1/effect/1/enabled = true

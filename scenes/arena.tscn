@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bqyu62e6w3yb5"]
+
+[ext_resource type="PackedScene" uid="uid://ca3tf51dnfysk" path="res://scenes/staticon.tscn" id="1_e05a3"]
+[ext_resource type="Script" uid="uid://qa0ye1bx2rdt" path="res://scripts/arenaManager.gd" id="1_xdvfk"]
+[ext_resource type="PackedScene" uid="uid://de77xu0br6dih" path="res://scenes/player.tscn" id="2_wl4x5"]
+[ext_resource type="Shader" uid="uid://cbryk8xcrf7ud" path="res://assets/shaders/ground.tres" id="3_olpmc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_olpmc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_xdvfk"]
+sky_material = SubResource("ProceduralSkyMaterial_olpmc")
+
+[sub_resource type="Environment" id="Environment_7ft05"]
+background_mode = 1
+background_color = Color(0.75, 0.75, 0.75, 1)
+sky = SubResource("Sky_xdvfk")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 1
+adjustment_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_olpmc"]
+render_priority = 0
+shader = ExtResource("3_olpmc")
+shader_parameter/min_value = 0.0
+shader_parameter/max_value = 0.5
+shader_parameter/res = 1875.0
+shader_parameter/Seed = 1
+shader_parameter/tint = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ngn8v"]
+material = SubResource("ShaderMaterial_olpmc")
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ngn8v"]
+size = Vector3(0.001, 10, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vviff"]
+size = Vector3(100, 10, 0.001)
+
+[node name="arena" type="Node3D" unique_id=1092893599]
+script = ExtResource("1_xdvfk")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1104020199]
+environment = SubResource("Environment_7ft05")
+
+[node name="Staticon" parent="." unique_id=2143399302 instance=ExtResource("1_e05a3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5975237)
+ai_active = false
+
+[node name="Player" parent="." unique_id=1200608856 instance=ExtResource("2_wl4x5")]
+can_move = true
+
+[node name="Map" type="Node3D" parent="." unique_id=1164344633]
+
+[node name="Ground" type="MeshInstance3D" parent="Map" unique_id=1091109876]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+layers = 1048575
+mesh = SubResource("PlaneMesh_ngn8v")
+
+[node name="Collision" type="StaticBody3D" parent="Map" unique_id=1107299291]
+
+[node name="Wall0" type="CollisionShape3D" parent="Map/Collision" unique_id=415063497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 5, 0)
+shape = SubResource("BoxShape3D_ngn8v")
+
+[node name="Wall1" type="CollisionShape3D" parent="Map/Collision" unique_id=1571983321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 5, 0)
+shape = SubResource("BoxShape3D_ngn8v")
+
+[node name="Wall2" type="CollisionShape3D" parent="Map/Collision" unique_id=1473686343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
+shape = SubResource("BoxShape3D_vviff")
+
+[node name="Wall3" type="CollisionShape3D" parent="Map/Collision" unique_id=2141944703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -50)
+shape = SubResource("BoxShape3D_vviff")
