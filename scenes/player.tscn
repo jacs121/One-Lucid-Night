@@ -58,10 +58,10 @@ size = Vector2(1.5, 1.5)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_g2els")
 
-[node name="Armature" parent="." index="0" unique_id=1927267414]
+[node name="Armature" parent="." index="0" unique_id=156502344]
 transform = Transform3D(0.001736475, 0.009848079, -4.3047318e-10, 0, -4.3711387e-10, -0.01, -0.009848079, 0.001736475, -7.5903735e-11, -0.51, 0, -0.24000001)
 
-[node name="Skeleton3D" parent="Armature" index="0" unique_id=1641707384]
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=1957636823]
 bones/0/position = Vector3(-0.32067385, 0.17018318, -97.01761)
 bones/0/rotation = Quaternion(-0.75564444, -0.1652389, 0.18713354, 0.6055401)
 bones/1/position = Vector3(-4.7683716e-07, 9.717271, -1.180249)
@@ -169,7 +169,7 @@ bones/62/rotation = Quaternion(0.60693467, 0.15740411, -0.13397495, 0.7674016)
 bones/63/position = Vector3(-7.404569e-07, 16.26035, 1.1100792e-06)
 bones/63/rotation = Quaternion(0.28419974, 0.051769845, -0.018802952, 0.9571817)
 
-[node name="Ch36" parent="Armature/Skeleton3D" index="0" unique_id=999856441]
+[node name="Ch36" parent="Armature/Skeleton3D" index="0" unique_id=1908237891]
 mesh = SubResource("ArrayMesh_g2els")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="." index="2" unique_id=208752949]
@@ -298,7 +298,7 @@ stream = ExtResource("11_jej6c")
 volume_db = -10.0
 
 [node name="Void" type="MeshInstance3D" parent="." index="5" unique_id=96042386]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 6.7699223, -8.630332, -2.959227e-07)
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, -8, 0)
 layers = 1048575
 mesh = SubResource("PlaneMesh_qlg0r")
 
