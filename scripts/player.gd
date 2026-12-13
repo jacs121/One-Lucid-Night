@@ -111,12 +111,24 @@ func _input(event: InputEvent) -> void:
 		else:
 			open_magazine = false
 			$Camera/magazineMenu.hide()
-	elif event.is_action_pressed("load_bullets") && reloading:
+	elif event.is_action_pressed("grab_bullets") && reloading && ammo_packets_count > 0:
 		bulletsInHand += 1
-	elif event.is_action_pressed("insert_bullets") && reloading && bulletsInHand > 0:
+	elif event.is_action_pressed("load_bullets") && reloading && bulletsInHand > 0:
 		bulletsInHand -= 1
 		shotgun_ammo_count += 1
 		$SoundEvents/InsertBullet.play()
+		
+		$Camera/magazineMenu/ReloadChamber/OpenChamber/reloadingTutorial/GrabedBullets.text = str(ammo_packets_count)
+		$Camera/magazineMenu/ReloadChamber/OpenChamber/reloadingTutorial/LoadedBullets.text = str(bulletsInHand)
+	
+		if ammo_packets_count > 0:
+			$Camera/magazineMenu/ReloadChamber/reloadingTutorial/GrabBullets.set_instance_shader_parameter("Color", Color.WHITE)
+		else:
+			$Camera/magazineMenu/ReloadChamber/reloadingTutorial/GrabBullets.set_instance_shader_parameter("Color", Color.BLACK)
+		if bulletsInHand > 0:
+			$Camera/magazineMenu/ReloadChamber/reloadingTutorial/GrabBullets.set_instance_shader_parameter("Color", Color.WHITE)
+		else:
+			$Camera/magazineMenu/ReloadChamber/reloadingTutorial/GrabBullets.set_instance_shader_parameter("Color", Color.BLACK)
 
 func _process(delta: float) -> void:
 	$Void.global_position = Vector3.ZERO

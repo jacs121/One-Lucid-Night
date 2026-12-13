@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b331u2pilrfsb" path="res://assets/textures/reloading/get_bullet.png" id="4_d2wvv"]
 [ext_resource type="Shader" uid="uid://7vuoyf3vqup5" path="res://assets/shaders/void.tres" id="4_dqkch"]
 [ext_resource type="AudioStream" uid="uid://tgbt5asyd7fx" path="res://assets/audio/shotgun/clink.wav" id="4_fjrip"]
+[ext_resource type="Shader" uid="uid://1dxlm0n4tuxa" path="res://assets/shaders/recolor_texture.tres" id="5_f1ej7"]
 [ext_resource type="AudioStream" uid="uid://btqbhdff274ea" path="res://assets/audio/hurt.mp3" id="5_fjrip"]
 [ext_resource type="Texture2D" uid="uid://b2iciknskkuyk" path="res://assets/textures/shotgun.png" id="5_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://djnhambpjfdkf" path="res://assets/audio/ambient.wav" id="6_smehm"]
@@ -41,6 +42,16 @@ blend_shape_mode = 0
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ngn8v"]
 height = 1.7180176
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ngn8v"]
+shader = ExtResource("5_f1ej7")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f1ej7"]
+shader = ExtResource("5_f1ej7")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.0
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jej6c"]
 load_path = "res://.godot/imported/get_bullet.png-4a6296b254c750f77cfa6ad9ba67f0af.ctex"
 
@@ -61,10 +72,10 @@ size = Vector2(1.5, 1.5)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_g2els")
 
-[node name="Armature" parent="." index="0" unique_id=156502344]
+[node name="Armature" parent="." index="0" unique_id=733033142]
 transform = Transform3D(0.001736475, 0.009848079, -4.3047318e-10, 0, -4.3711387e-10, -0.01, -0.009848079, 0.001736475, -7.5903735e-11, -0.51, 0, -0.24000001)
 
-[node name="Skeleton3D" parent="Armature" index="0" unique_id=1957636823]
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=1466509129]
 bones/0/position = Vector3(-0.32067385, 0.17018318, -97.01761)
 bones/0/rotation = Quaternion(-0.75564444, -0.1652389, 0.18713354, 0.6055401)
 bones/1/position = Vector3(-4.7683716e-07, 9.717271, -1.180249)
@@ -172,7 +183,7 @@ bones/62/rotation = Quaternion(0.60693467, 0.15740411, -0.13397495, 0.7674016)
 bones/63/position = Vector3(-7.404569e-07, 16.26035, 1.1100792e-06)
 bones/63/rotation = Quaternion(0.28419974, 0.051769845, -0.018802952, 0.9571817)
 
-[node name="Ch36" parent="Armature/Skeleton3D" index="0" unique_id=1908237891]
+[node name="Ch36" parent="Armature/Skeleton3D" index="0" unique_id=1101992730]
 mesh = SubResource("ArrayMesh_g2els")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="." index="2" unique_id=208752949]
@@ -187,6 +198,7 @@ fov = 16.0
 size = 16.0
 
 [node name="magazineMenu" type="Control" parent="Camera" index="0" unique_id=1466859526]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -215,6 +227,7 @@ texture = ExtResource("3_ur7pv")
 stretch_mode = 5
 
 [node name="ReloadChamber" type="Control" parent="Camera/magazineMenu" index="2" unique_id=1871561075]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -228,13 +241,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 texture = ExtResource("4_3v2ag")
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
-[node name="reloadingTutorial" type="HBoxContainer" parent="Camera/magazineMenu/ReloadChamber" index="1" unique_id=934122803]
-propagate_maximum_size = false
+[node name="reloadingTutorial" type="HBoxContainer" parent="Camera/magazineMenu/ReloadChamber/OpenChamber" index="0" unique_id=934122803]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -242,22 +253,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.037, 0.15)
 offset_transform_scale = Vector2(5, 5)
-offset_transform_pivot = Vector2(10.6, -24)
+offset_transform_visual_only = false
+theme_override_constants/separation = 10
 alignment = 1
 
-[node name="LoadBullets" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber/reloadingTutorial" index="0" unique_id=323669348]
+[node name="LoadedBullets" type="Label" parent="Camera/magazineMenu/ReloadChamber/OpenChamber/reloadingTutorial" index="0" unique_id=343387562]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(5, 0)
+text = "0"
+
+[node name="LoadBullets" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber/OpenChamber/reloadingTutorial" index="1" unique_id=323669348]
 texture_filter = 1
+material = SubResource("ShaderMaterial_ngn8v")
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("4_d2wvv")
 
-[node name="GrabBullets" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber/reloadingTutorial" index="1" unique_id=710906085]
+[node name="GrabBullets" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber/OpenChamber/reloadingTutorial" index="2" unique_id=710906085]
 texture_filter = 1
+material = SubResource("ShaderMaterial_f1ej7")
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("CompressedTexture2D_jej6c")
 flip_h = true
+
+[node name="GrabedBullets" type="Label" parent="Camera/magazineMenu/ReloadChamber/OpenChamber/reloadingTutorial" index="3" unique_id=2093679703]
+texture_filter = 1
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-5, 0)
+text = "0"
 
 [node name="SoundEvents" type="Node" parent="." index="4" unique_id=385647736]
 
