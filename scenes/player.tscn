@@ -41,6 +41,9 @@ blend_shape_mode = 0
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ngn8v"]
 height = 1.7180176
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jej6c"]
+load_path = "res://.godot/imported/get_bullet.png-4a6296b254c750f77cfa6ad9ba67f0af.ctex"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fpnju"]
 render_priority = 0
 shader = ExtResource("4_dqkch")
@@ -211,7 +214,15 @@ grow_vertical = 2
 texture = ExtResource("3_ur7pv")
 stretch_mode = 5
 
-[node name="OpenChamber" type="TextureRect" parent="Camera/magazineMenu" index="2" unique_id=788740818]
+[node name="ReloadChamber" type="Control" parent="Camera/magazineMenu" index="2" unique_id=1871561075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OpenChamber" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber" index="0" unique_id=788740818]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -222,49 +233,30 @@ grow_vertical = 2
 texture = ExtResource("4_3v2ag")
 stretch_mode = 5
 
-[node name="reloading" type="VSeparator" parent="Camera/magazineMenu" index="3" unique_id=480057829]
-custom_minimum_size = Vector2(175, 0)
+[node name="reloadingTutorial" type="HBoxContainer" parent="Camera/magazineMenu/ReloadChamber" index="1" unique_id=934122803]
+propagate_maximum_size = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -130.0
-offset_top = 42.0
-offset_right = 45.0
-offset_bottom = 92.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Camera/magazineMenu" index="4" unique_id=934122803]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -115.0
-offset_top = 80.0
-offset_right = -79.0
-offset_bottom = 87.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(4, 4)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(5, 5)
+offset_transform_pivot = Vector2(10.6, -24)
 alignment = 1
 
-[node name="LoadBullets" type="TextureRect" parent="Camera/magazineMenu/HBoxContainer" index="0" unique_id=323669348]
+[node name="LoadBullets" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber/reloadingTutorial" index="0" unique_id=323669348]
 texture_filter = 1
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_vertical = 4
 texture = ExtResource("4_d2wvv")
-stretch_mode = 4
 
-[node name="GrabBullets" type="TextureRect" parent="Camera/magazineMenu/HBoxContainer" index="1" unique_id=454578465]
+[node name="GrabBullets" type="TextureRect" parent="Camera/magazineMenu/ReloadChamber/reloadingTutorial" index="1" unique_id=710906085]
 texture_filter = 1
 layout_mode = 2
-texture = ExtResource("4_d2wvv")
-stretch_mode = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_jej6c")
 flip_h = true
 
 [node name="SoundEvents" type="Node" parent="." index="4" unique_id=385647736]

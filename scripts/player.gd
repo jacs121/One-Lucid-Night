@@ -101,12 +101,12 @@ func _input(event: InputEvent) -> void:
 		$Camera/magazineMenu/CloseChamber.show()
 	elif event.is_action_pressed("toggle_magazine") && open_magazine:
 		$Camera/magazineMenu/CloseChamber.hide()
-		$Camera/magazineMenu/OpenChamber.show()
+		$Camera/magazineMenu/ReloadChamber.show()
 		reloading = true
 	elif event.is_action_pressed("close_magazine"):
 		if reloading:
 			reloading = false
-			$Camera/magazineMenu/OpenChamber.hide()
+			$Camera/magazineMenu/ReloadChamber.hide()
 			$Camera/magazineMenu/CloseChamber.show()
 		else:
 			open_magazine = false
